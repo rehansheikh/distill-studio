@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Maximize2,
   Pause,
@@ -48,7 +48,10 @@ export const StagePlayer: React.FC<StagePlayerProps> = ({
   const activeAudioRef = useRef<HTMLAudioElement | null>(null);
   const playingBeatIdRef = useRef<string | null>(null);
 
-  frameRef.current = frame;
+  // Before the next animation frame, so playback continues from wherever the user scrubbed to.
+  useLayoutEffect(() => {
+    frameRef.current = frame;
+  });
 
   const activeBeats = useMemo(
     () => selectBeats(project.beats, activeBeatIds),

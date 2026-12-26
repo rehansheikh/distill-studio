@@ -21,7 +21,8 @@ export function resolveVoiceSample(samplePath: string, cwd = process.cwd()): str
   const isSample =
     path.dirname(resolved) === path.join(cwd, SAMPLES_DIR) &&
     /^[a-z0-9-]+\.wav$/.test(path.basename(resolved));
-  return isSample && existsSync(resolved) ? resolved : null;
+  // The path is already limited to one folder, so the build must not bundle the whole project for it.
+  return isSample && existsSync(/* turbopackIgnore: true */ resolved) ? resolved : null;
 }
 
 export const isWav = (bytes: Uint8Array) => {
