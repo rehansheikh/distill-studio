@@ -154,6 +154,7 @@ export const StudioApp: React.FC = () => {
       setAspect(saved.aspect);
       updateSettings(sessionSettings(saved.project));
       if (lostVoices(saved.project).length > 0) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- runs once, after the first paint
         setStatusMsg('Restored your last session — click Generate All Voices to reload audio.');
       }
     }

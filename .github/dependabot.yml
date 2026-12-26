@@ -11,8 +11,18 @@ updates:
       prefix: chore
       include: scope
     groups:
+      # These two must always be on the same version.
+      next:
+        patterns: [next, eslint-config-next]
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Must match the Node.js version the project runs on.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # eslint-config-next 16 doesn't support TypeScript 6.1 or newer.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
 
   - package-ecosystem: github-actions
     directory: /

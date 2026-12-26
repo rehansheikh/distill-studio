@@ -116,7 +116,7 @@ export const GenerateModal: React.FC<GenerateModalProps> = ({
   const [pickedMode, setPickedMode] = useState<GenerateMode | null>(null);
   const [status, setStatus] = useState<FreeAiStatus | null>(null);
   const [reply, setReply] = useState('');
-  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [lastCopy, setLastCopy] = useState<{ prompt: string; result: 'copied' | 'failed' } | null>(null);
   const mode = pickedMode ?? (status && !status.freeAiAvailable ? 'chat' : 'free');
   const generating = progress !== null;
 
@@ -135,7 +135,7 @@ export const GenerateModal: React.FC<GenerateModalProps> = ({
 
   const directorPrompt = buildDirectorPrompt({ topic, category, length, language, forChat: true });
   // The copied prompt no longer matches once any of its inputs change.
-  useEffect(() => setCopyState('idle'), [directorPrompt]);
+  const copyState = lastCopy?.prompt === directorPrompt ? lastCopy.result : 'idle';
 
   useEffect(() => {
     if (!open) return;
@@ -179,9 +179,9 @@ export const GenerateModal: React.FC<GenerateModalProps> = ({
   const copyPrompt = async () => {
     try {
       await navigator.clipboard.writeText(directorPrompt);
-      setCopyState('copied');
+      setLastCopy({ prompt: directorPrompt, result: 'copied' });
     } catch {
-      setCopyState('failed');
+      setLastCopy({ prompt: directorPrompt, result: 'failed' });
     }
   };
 

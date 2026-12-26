@@ -37,7 +37,7 @@ Open http://localhost:3000. You don't need any API key.
    npm run lint
    npm run typecheck
    npm test
-   npm run build       # stop `npm run dev` first; both use the .next folder
+   npm run build
    npm run test:e2e    # every external API is mocked
    ```
 
